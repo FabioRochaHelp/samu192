@@ -16,8 +16,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         pdo_pgsql \
         zip \
         opcache \
-    && pecl install redis \
+    && curl -L -o /tmp/redis.tgz https://pecl.php.net/get/redis-6.3.0.tgz \
+    && tar -xzf /tmp/redis.tgz -C /tmp \
+    && cd /tmp/redis-6.3.0 \
+    && phpize \
+    && ./configure \
+    && make -j"$(nproc)" \
+    && make install \
     && docker-php-ext-enable redis \
+    && rm -rf /tmp/redis* \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

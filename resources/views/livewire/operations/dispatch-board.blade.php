@@ -1,5 +1,5 @@
 {{-- Tempo real via Reverb (operations.dispatch). wire:poll longo = fallback se o WebSocket cair. --}}
-<div class="cco-page-gap" wire:poll.120s>
+<div class="cco-page-gap !gap-5 lg:!gap-6" wire:poll.120s>
     @include('livewire.operations.partials.dispatch-header')
     @include('livewire.operations.partials.dispatch-alerts')
 
@@ -47,20 +47,6 @@
 
         @include('livewire.operations.partials.kanban')
         @include('livewire.operations.partials.dispatch-kanban-modal')
-    </section>
-
-    <section class="cco-surface">
-        <div class="cco-surface-header">
-            <div>
-                <div class="cco-surface-title">
-                    <flux:icon.chart-bar class="size-4 text-blue-700 dark:text-blue-300" />
-                    <span>{{ __('Indicadores') }}</span>
-                </div>
-                <div class="cco-surface-subtitle">{{ __('Resumo rápido do estado operacional.') }}</div>
-            </div>
-        </div>
-
-        @include('livewire.operations.partials.tactical-strip', ['stats' => $stats])
     </section>
 
     <section class="cco-surface">

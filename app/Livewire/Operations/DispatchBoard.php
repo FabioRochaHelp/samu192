@@ -34,7 +34,6 @@ use App\Support\Operations\DispatchFairQueueShiftSorter;
 use App\Support\Operations\DispatchQueueIncidentSorter;
 use App\Support\Operations\DispatchReleaseRules;
 use App\Support\Operations\IncidentOperationalState;
-use App\Support\Operations\OperationalCallAlertGrouper;
 use App\Support\Operations\OperationalIncidentVisibility;
 use App\Support\Operations\OperationalMunicipioSelection;
 use App\Support\Operations\TacticalMapVehicleQuery;
@@ -926,17 +925,6 @@ final class DispatchBoard extends Component
             ->limit(25)
             ->get();
 
-        $stats = [
-            'open_incidents' => $openIncidentsQuery->clone()->count(),
-            'active_dispatches' => IncidentDispatch::query()
-                ->whereNull('deleted_at')
-                ->when($mid !== null, fn ($q) => $q->where('municipio_id', $mid))
-                ->count(),
-            'available_units' => $availableShiftsQuery->clone()->count(),
-            'idle_vehicles' => $vehiclesWithoutShiftQuery->clone()->count() + $operationalIdleShiftsQuery->clone()->count(),
-            'pending_call_alerts' => OperationalCallAlertGrouper::activeOnMapQuery()->count(),
-        ];
-
         $modalIncident = $this->dispatchingIncidentId !== null
             ? Incident::query()->with(['municipio', 'nature', 'dispatches.shift.vehicle'])->find($this->dispatchingIncidentId)
             : null;
@@ -1039,7 +1027,6 @@ final class DispatchBoard extends Component
             'dispatchFireMeta' => $dispatchFireMeta,
             'orderedStages' => DispatchStage::ordered(),
             'recentTimeline' => $recentTimeline,
-            'stats' => $stats,
             'actionIncident' => $actionIncident,
             'shiftChecklistShift' => $shiftChecklistShift,
             'kanbanDispatch' => $kanbanDispatch,

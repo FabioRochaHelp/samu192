@@ -140,3 +140,14 @@ test('move kanban dispatch rejects skipping stages', function (): void {
 
     expect($dispatch->fresh()->stage)->toBe(DispatchStage::Dispatched);
 });
+
+test('dispatch board renders kanban without indicators section', function (): void {
+    /** @var User $user */
+    $user = User::query()->where('email', 'municipal@example.com')->firstOrFail();
+
+    Livewire::actingAs($user)
+        ->test(DispatchBoard::class)
+        ->assertSee(__('Kanban operacional'))
+        ->assertDontSee(__('Indicadores'))
+        ->assertDontSee(__('Resumo rápido do estado operacional.'));
+});

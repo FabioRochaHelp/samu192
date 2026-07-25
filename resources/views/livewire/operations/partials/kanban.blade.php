@@ -4,7 +4,7 @@
             @foreach ($orderedStages as $stage)
                 <flux:card
                     wire:key="kanban-stage-{{ $stage->value }}"
-                    class="cco-kanban-column flex min-h-52 flex-col gap-2 !p-2.5"
+                    class="cco-kanban-column flex min-h-[28rem] flex-col gap-2 !p-2.5 lg:min-h-[min(58vh,36rem)]"
                 >
                     <div class="flex items-center justify-between gap-1 px-0.5">
                         <flux:badge color="cyan" size="sm">{{ $stage->label() }}</flux:badge>
@@ -15,7 +15,7 @@
                         wire:sort="moveKanbanDispatch"
                         wire:sort:group="dispatch-kanban"
                         wire:sort:group-id="{{ $stage->value }}"
-                        class="flex min-h-[9rem] flex-1 flex-col gap-1.5"
+                        class="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto"
                     >
                         @forelse ($kanbanDispatches->get($stage->value, collect()) as $dispatch)
                             @php
